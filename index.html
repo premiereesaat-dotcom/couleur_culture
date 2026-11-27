@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Couleurs · Partie 2 — Cultures &amp; histoire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f3ec; --card:#fffdf8; --ink:#16151a; --ink2:#55525c; --rule:#d9d3c6;
+  --A:#b5651d; --B:#2a4fd6; --C:#d12b5a; --D:#5b6170; --ok:#1d8a4e; --ko:#c0392b;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --spectrum:linear-gradient(90deg,#7a00c8,#2d00ff,#0077ff,#00c8c8,#00e000,#b4ff00,#ffe600,#ff8c00,#ff2000,#b00000);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(44px,7vw,84px);line-height:.95}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1}
+h3{font-size:26px;line-height:1.1;margin-bottom:.35em}
+p{margin:.45em 0}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.topbar nav{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.topbar nav a{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:6px 9px;border-radius:999px;white-space:nowrap}
+.topbar nav a:hover{background:#ebe5d8}
+.prog{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:150px}
+.prog .bar{flex:1;height:6px;background:#e4ddcf;border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--spectrum);transition:width .4s}
+.prog span{font:500 12px var(--mono)}
+.specline{height:4px;background:var(--spectrum)}
+
+/* ---------- header ---------- */
+header.hero{padding:46px 0 28px}
+.hero .kicker{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px;color:var(--ink2)}
+.hero h1 em{font-style:italic}
+.hero .lede{max-width:700px;font-size:18px;color:var(--ink2);margin-top:18px}
+.idgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.idgrid label{display:flex;flex-direction:column;gap:4px}
+.plan{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:26px;border:1px solid var(--ink);border-radius:10px;overflow:hidden}
+.plan a{padding:12px 12px 10px;text-decoration:none;border-right:1px solid var(--ink);background:var(--card)}
+.plan a:last-child{border-right:0}
+.plan a b{display:block;font:400 30px/1 var(--serif)}
+.plan a small{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin-top:6px}
+.plan a:hover{background:#fff}
+
+/* ---------- sections ---------- */
+section.part{padding:34px 0 8px;border-top:1px solid var(--ink);margin-top:30px}
+.parthead{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:end;margin-bottom:18px}
+.parthead .num{font:400 120px/0.8 var(--serif);font-style:italic}
+.parthead .meta{color:var(--ink2);margin-top:8px}
+#A .num{color:var(--A)} #B .num{color:var(--B)} #C .num{color:var(--C)} #D .num{color:var(--D)} #E .num{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;margin:16px 0;break-inside:avoid}
+.card.tinted{background:#fbf7ee}
+.card .tag{display:inline-block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;border:1px solid currentColor;margin-bottom:10px}
+#A .tag{color:var(--A)} #B .tag{color:var(--B)} #C .tag{color:var(--C)} #D .tag{color:var(--D)} #E .tag{color:var(--ink)}
+.tag.star{margin-left:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.note{font-size:13.5px;color:var(--ink2)}
+.q{margin:14px 0 6px;font-weight:600}
+.q::before{content:"→ ";color:var(--ink2);font-weight:400}
+
+/* links */
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.links a{font-size:13px;text-decoration:none;border:1px solid var(--rule);background:#fff;border-radius:999px;padding:4px 11px 4px 10px;display:inline-flex;gap:6px;align-items:center}
+.links a::after{content:"↗";font-size:11px;color:var(--ink2)}
+.links a:hover{border-color:var(--ink)}
+
+/* fields */
+input[type=text],input[type=number],textarea,select{font:inherit;color:var(--ink);background:#fff;border:1px solid #cfc8b8;border-radius:7px;padding:7px 9px;width:100%}
+input[type=number]{width:96px}
+textarea{min-height:74px;resize:vertical;line-height:1.45}
+textarea.sm{min-height:46px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+input.inl{display:inline-block;width:110px;padding:3px 7px;margin:0 3px}
+label .mono{color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:middle}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);border-bottom:1px solid var(--ink)}
+td input,td select,td textarea{padding:5px 7px}
+input[type=color]{width:46px;height:32px;padding:2px;border:1px solid #cfc8b8;border-radius:6px;background:#fff;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--ink)}
+button,.btn{font:500 13px var(--sans);border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{background:var(--ink);color:#fff}
+button.primary{background:var(--ink);color:#fff}
+button.primary:hover{background:#000}
+button.on{background:var(--ink);color:#fff}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.fb{font:500 13px var(--mono);margin-left:8px}
+.fb.ok{color:var(--ok)} .fb.ko{color:var(--ko)}
+select.good,input.good{border-color:var(--ok);background:#effaf2}
+select.bad,input.bad{border-color:var(--ko);background:#fdf0ee}
+
+/* sims */
+.sim{background:#111014;color:#eee;border-radius:12px;padding:14px;margin:12px 0}
+.sim canvas,.sim svg{display:block;width:100%;height:auto;border-radius:8px}
+.sim .ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 18px;margin-top:12px;font-size:13px}
+.sim .ctrls label{display:flex;flex-direction:column;gap:3px}
+.sim .ctrls output{font:500 12px var(--mono);color:#fff}
+.sim button{background:transparent;color:#eee;border-color:#666}
+.sim button:hover,.sim button.on{background:#eee;color:#111;border-color:#eee}
+.sim input[type=range]{accent-color:#eee}
+.sim .lbl{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#aaa}
+.lightsim{background:#fff;color:var(--ink);border:1px solid var(--rule)}
+.lightsim button{color:var(--ink);border-color:var(--ink)}
+.lightsim button:hover,.lightsim button.on{background:var(--ink);color:#fff}
+.lightsim input[type=range]{accent-color:var(--ink)}
+.lightsim .ctrls output{color:var(--ink)}
+.lightsim .lbl{color:var(--ink2)}
+
+/* cone explorer */
+.conebars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.cpanel{background:#1c1b21;border-radius:10px;padding:12px}
+.cpanel h4{margin:0 0 8px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#bbb}
+.bars{display:flex;gap:10px;align-items:flex-end;height:120px;margin:6px 0}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0;transition:height .15s}
+.bars span{font:500 11px var(--mono);color:#ccc}
+.swatch{height:46px;border-radius:8px;border:1px solid #333}
+.match{font:500 13px var(--mono);margin-top:10px;padding:8px 10px;border-radius:8px;background:#26252c;text-align:center}
+.match.yes{background:#1d8a4e;color:#fff}
+
+/* afterimage */
+.flagbox{position:relative;aspect-ratio:3/2;max-width:420px;margin:0 auto;border-radius:6px;overflow:hidden;border:1px solid #333;background:#fff}
+.flagbox .stripes{position:absolute;inset:0;display:flex}
+.flagbox .stripes i{flex:1}
+.flagbox .dot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#000;z-index:2}
+.flagbox .count{position:absolute;right:10px;bottom:8px;font:500 14px var(--mono);color:#000;z-index:2}
+
+/* wuxing */
+.wx{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:center}
+.wx svg text{font:500 13px var(--sans)}
+
+/* himba */
+.ring{position:relative;width:250px;height:250px;margin:6px auto}
+.ring button{position:absolute;width:44px;height:44px;border-radius:8px;border:2px solid #fff;padding:0}
+.ring button:hover{transform:scale(1.08);background:inherit}
+.ring .center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:500 12px var(--mono);color:var(--ink2);pointer-events:none;padding:70px}
+
+/* timeline */
+.tl{position:relative;height:150px;margin:16px 0 4px;border-bottom:2px solid var(--ink)}
+.tl .ev{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.tl .ev i{width:2px;background:var(--ink)}
+.tl .ev b{font:500 11px var(--mono);white-space:nowrap;background:var(--card);padding:1px 4px;border:1px solid var(--ink);border-radius:4px}
+.tl .ticks{position:absolute;left:0;right:0;bottom:-20px;height:18px}
+.tl .ticks span{position:absolute;transform:translateX(-50%);font:400 10px var(--mono);color:var(--ink2)}
+
+/* pads */
+.pad{border:1px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;margin:12px 0}
+.pad .tb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--rule);background:#faf8f3}
+.pad .tb button{padding:5px 10px;font-size:12px}
+.pad .tb .sep{width:1px;height:22px;background:var(--rule);margin:0 2px}
+.pad .tb .sw{width:22px;height:22px;border-radius:50%;border:1px solid #999;cursor:pointer;padding:0}
+.pad .tb .sw.sel{outline:2px solid var(--ink);outline-offset:2px}
+.pad .tb input[type=range]{width:90px}
+.pad .tb input[type=text]{width:150px;padding:4px 8px;font-size:12px}
+.pad canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background:#fff}
+.pad .cap{padding:8px 10px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.a6{max-width:620px}
+
+/* photo slot */
+.photo{border:1.5px dashed #bdb5a3;border-radius:10px;padding:12px;text-align:center;background:#fff}
+.photo img{max-width:100%;max-height:320px;display:block;margin:8px auto 0;border-radius:6px}
+.photo input{display:none}
+
+/* em spectrum */
+.em{display:flex;height:54px;border-radius:8px;overflow:hidden;border:1px solid var(--ink);cursor:pointer}
+.em div{flex:1;display:flex;align-items:center;justify-content:center;font:500 10.5px var(--mono);text-transform:uppercase;text-align:center;border-right:1px solid rgba(0,0,0,.25);padding:2px;color:#111}
+.em div:last-child{border-right:0}
+.em div.vis{flex:1.4;background:var(--spectrum);color:#fff;text-shadow:0 0 3px #000}
+.em div:hover{filter:brightness(.92)}
+.eminfo{margin-top:8px;min-height:44px;font-size:14px;padding:8px 12px;border-left:3px solid var(--B);background:#f3f5fd;border-radius:0 8px 8px 0}
+
+details{margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+details table{font-size:13px;margin-top:6px}
+
+.selfeval td:nth-child(n+2){text-align:center}
+.export{background:var(--ink);color:#fff;border-radius:14px;padding:26px;margin:20px 0 40px}
+.export h3{color:#fff}
+.export button{background:transparent;color:#fff;border-color:#fff}
+.export button:hover{background:#fff;color:#000}
+.export button.primary{background:#fff;color:#000}
+.export ol{margin:8px 0 0 18px;padding:0;color:#ddd;font-size:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;transition:transform .3s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.print-only{display:none}
+footer{padding:30px 0 60px;color:var(--ink2);font-size:13px}
+
+@media (max-width:760px){
+  .cols,.cols3,.conebars,.wx{grid-template-columns:1fr}
+  .idgrid{grid-template-columns:1fr 1fr}
+  .plan{grid-template-columns:1fr 1fr}
+  .parthead .num{font-size:80px}
+}
+
+/* ---------- PRINT (A4) ---------- */
+@page{size:A4;margin:12mm 11mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:10.5pt}
+  .topbar,.no-print,.btnrow.no-print,.links,.export,.pad .tb,.photo .pick,footer,.toast,.plan{display:none!important}
+  .wrap{max-width:none;padding:0}
+  header.hero{padding:0 0 8px}
+  h1{font-size:40pt} h2{font-size:26pt} h3{font-size:15pt}
+  .hero .lede{font-size:11pt}
+  section.part{margin-top:0;padding-top:10px;break-before:page}
+  .parthead .num{font-size:60pt}
+  .card{padding:10px 12px;margin:8px 0;border-color:#bbb}
+  textarea{display:none!important}
+  .print-only{display:block;white-space:pre-wrap;border:1px solid #bbb;border-radius:6px;padding:6px 8px;min-height:2.2em;font-size:10pt;background:#fff}
+  .print-only.empty{color:#999;font-style:italic}
+  input[type=text],select{border-color:#bbb}
+  .sim{padding:8px}
+  .sim .ctrls{display:none}
+  .sim .ctrls.keep{display:grid}
+  .pad canvas{display:none}
+  .pad img.printimg{display:block;width:100%}
+  .photo{border-style:solid}
+  .card{break-inside:auto}
+  .sim,.pad,table,.wx,.cols,.q{break-inside:avoid}
+  .q{break-after:avoid}
+  #A,#E{break-before:auto}
+  main > section.part:first-of-type{break-before:auto}
+  .tl{margin-top:30px}
+  .photo:not(.has){display:none}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body data-store="visionCouleurs_p2" data-suffix="Couleurs_P2">
+
+<div class="topbar no-print">
+  <div class="wrap">
+    <nav><a href="#top">Identité</a><a href="#A">A · Cultures &amp; histoire</a><a href="#E">B · Bilan &amp; PDF</a></nav>
+    <div class="prog" title="Champs complétés"><div class="bar"><i id="progbar"></i></div><span id="progtxt">0 %</span></div>
+  </div>
+  <div class="specline"></div>
+</div>
+
+<main class="wrap" id="top">
+
+<header class="hero">
+  <div class="kicker mono"><span>DNMADE 1 · Graphisme — supports connectés</span><span>La vision des couleurs · partie 2 / 2 · en autonomie</span><span>Compétence 4.3 · Analyser et synthétiser</span></div>
+  <h1>Couleurs,<br><em>cultures</em> &amp; histoire</h1>
+  <p class="lede">En séance 1, vous avez vu que la couleur naît de la lumière, de l’œil et du cerveau. Mais <b>nommer</b>, <b>classer</b> et <b>donner du sens</b> aux couleurs dépend des cultures et des époques. Cette partie se fait en autonomie, par recherches guidées, et se termine par une production graphique.</p>
+  <div class="idgrid">
+    <label><span class="mono">Nom</span><input type="text" id="id_nom" autocomplete="family-name"></label>
+    <label><span class="mono">Prénom</span><input type="text" id="id_prenom" autocomplete="given-name"></label>
+    <label><span class="mono">Groupe</span><input type="text" id="id_groupe"></label>
+    <label><span class="mono">Date</span><input type="text" id="id_date"></label>
+  </div>
+  <div class="card" style="margin-top:20px;border-color:var(--ink)">
+    <span class="tag" style="color:var(--ink)">À rendre pour la prochaine séance</span>
+    <p>Déposez le PDF dans l’espace documentaire de l’ENT <b>avant le début de la prochaine séance</b>. Comptez environ <b>1 h 30</b> : ≈ 1 h de recherches (A1 à A7) et ≈ 30 min pour la production graphique (A8).</p>
+    <p class="note"><b>Changement d’ordinateur (lycée ↔ maison) :</b> vos réponses restent dans le navigateur de l’appareil utilisé. Avant de changer, cliquez sur « Enregistrer un brouillon » (en bas de page), puis « Reprendre un brouillon » sur l’autre appareil. Utilisez un ordinateur ou une tablette (Chrome, Firefox ou Edge) plutôt qu’un téléphone.</p>
+  </div>
+  <div class="plan" style="grid-template-columns:repeat(2,1fr)"><a href="#A"><b>A</b><small>Cultures &amp; histoire<br>≈ 1 h + 30 min dessin</small></a><a href="#E"><b>B</b><small>Bilan + PDF<br>≈ 10 min</small></a></div>
+  <p class="note no-print" style="margin-top:12px">★ = approfondissement facultatif. Les liens <span style="border:1px solid var(--rule);border-radius:99px;padding:0 8px;background:#fff">source ↗</span> s’ouvrent dans un nouvel onglet : lisez, puis <b>reformulez avec vos mots</b> (pas de copier-coller).</p>
+</header>
+
+<!-- ===================== PARTIE A ===================== -->
+<section class="part" id="A">
+  <div class="parthead"><div class="num">A</div><div><h2>Couleurs, cultures &amp; histoire</h2><p class="meta">Avant d’être une longueur d’onde, la couleur a été une matière, un symbole, un mot. Chaque civilisation l’a rangée à sa manière.</p></div></div>
+
+  <!-- A1 Égypte -->
+  <div class="card">
+    <span class="tag">A1 · Égypte ancienne</span>
+    <h3>Le noir, le bleu et la création</h3>
+    <p>Le système égyptien est moins un spectre continu qu’un ensemble de <b>catégories symboliques</b> puissantes. Complétez le tableau à l’aide des sources.</p>
+    <div class="links">
+      <a href="https://fr.wikipedia.org/wiki/Bleu_%C3%A9gyptien" target="_blank" rel="noopener">Bleu égyptien</a>
+      <a href="https://collections.louvre.fr/recherche?q=bleu%20%C3%A9gyptien" target="_blank" rel="noopener">Collections du Louvre</a>
+      <a href="https://fr.wikipedia.org/w/index.php?search=Kemet+%C3%89gypte" target="_blank" rel="noopener">Kemet</a>
+    </div>
+    <table>
+      <thead><tr><th style="width:18%">Couleur</th><th style="width:16%">Mot égyptien</th><th>Ce qu’elle évoque / symbolise</th></tr></thead>
+      <tbody>
+        <tr><td><span style="display:inline-block;width:14px;height:14px;background:#1f5fa8;border-radius:3px;vertical-align:-2px"></span> Bleu</td><td><i>irtyu</i></td><td><textarea class="sm"></textarea></td></tr>
+        <tr><td><span style="display:inline-block;width:14px;height:14px;background:#111;border-radius:3px;vertical-align:-2px"></span> Noir</td><td><i>kem</i></td><td><textarea class="sm"></textarea></td></tr>
+        <tr><td><span style="display:inline-block;width:14px;height:14px;background:#2f8a3e;border-radius:3px;vertical-align:-2px"></span> Vert</td><td><i>wadj</i></td><td><textarea class="sm"></textarea></td></tr>
+      </tbody>
+    </table>
+    <p class="q">Les Égyptiens appelaient leur pays <i>Kemet</i>. Que signifie ce nom et quel lien avec le Nil ?</p>
+    <textarea class="sm"></textarea>
+    <p class="q">De quoi est fait le « bleu égyptien » et pourquoi le considère-t-on comme le premier pigment de synthèse ?</p>
+    <textarea></textarea>
+  </div>
+
+  <!-- A2 Inde -->
+  <div class="card">
+    <span class="tag">A2 · Inde classique</span>
+    <h3>Les <i>rasa</i> : la couleur comme émotion</h3>
+    <p>Dans le traité de théâtre et de danse <i>Nāṭyaśāstra</i>, chaque <i>rasa</i> (saveur, essence, sentiment) est associé à une divinité et à une couleur. Retrouvez la couleur de chaque rasa.</p>
+    <div class="links">
+      <a href="https://en.wikipedia.org/wiki/Rasa_(aesthetics)" target="_blank" rel="noopener">Rasa (aesthetics) — Wikipedia EN</a>
+      <a href="https://fr.wikipedia.org/w/index.php?search=N%C4%81%E1%B9%AD%E1%B9%ADya%C5%9B%C4%81stra" target="_blank" rel="noopener">Nāṭyaśāstra</a>
+    </div>
+    <p class="note">⚠ Les sources ne sont pas toutes d’accord (traductions, écoles, époques). C’est normal : indiquez la source que vous avez utilisée.</p>
+    <table id="rasaTable">
+      <thead><tr><th>Rasa</th><th>Sentiment</th><th style="width:30%">Couleur associée</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="q">Source utilisée + une différence avec ce que vous auriez spontanément associé en France :</p>
+    <textarea class="sm"></textarea>
+  </div>
+
+  <!-- A3 Chine -->
+  <div class="card">
+    <span class="tag">A3 · Chine</span>
+    <h3>Le système des Cinq Éléments (<i>wuxing</i>)</h3>
+    <p>La couleur y est rangée dans une grille cosmologique : chaque élément est lié à une couleur, une direction, une saison (et même un organe, une saveur…). Complétez : le schéma se colore au fur et à mesure.</p>
+    <div class="links">
+      <a href="https://en.wikipedia.org/wiki/Wuxing_(Chinese_philosophy)" target="_blank" rel="noopener">Wuxing — Wikipedia EN</a>
+      <a href="https://fr.wikipedia.org/w/index.php?search=Wuxing+cinq+%C3%A9l%C3%A9ments" target="_blank" rel="noopener">Recherche Wikipedia FR</a>
+    </div>
+    <div class="wx">
+      <svg id="wxSvg" viewBox="0 0 330 320" aria-label="Cycle des cinq éléments"></svg>
+      <table id="wxTable">
+        <thead><tr><th>Élément</th><th>Couleur</th><th>Direction</th><th>Saison</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="btnrow no-print"><button data-check="wx">Vérifier</button><span class="fb" id="fb_wx"></span></div>
+    <p class="q">À quoi servait concrètement ce système (politique, ville, médecine…) ? Un exemple.</p>
+    <textarea class="sm"></textarea>
+  </div>
+
+  <!-- A4 Grèce -->
+  <div class="card">
+    <span class="tag">A4 · Grèce antique</span>
+    <h3>Aristote, Homère et la « mer couleur de vin »</h3>
+    <div class="cols">
+      <div>
+        <p>Pour <b>Aristote</b> (IV<sup>e</sup> s. av. J.-C.), les couleurs naissent d’un mélange de <b>clair</b> et d’<b>obscur</b>. Elles se rangent sur une échelle allant du blanc au noir, et la couleur est la « peau » de l’objet.</p>
+        <div style="display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--ink);margin:10px 0" aria-label="Échelle du blanc au noir">
+          <i style="flex:1;background:#fff"></i><i style="flex:1;background:#f1df8a"></i><i style="flex:1;background:#d9a441"></i><i style="flex:1;background:#b8402e"></i><i style="flex:1;background:#6c2a5e"></i><i style="flex:1;background:#2e5b49"></i><i style="flex:1;background:#2b3a6b"></i><i style="flex:1;background:#000"></i>
+        </div>
+        <p class="note">Une échelle « à l’aristotélicienne » : du clair vers l’obscur (l’ordre exact varie selon les lectures).</p>
+        <p class="q">En quoi cette idée est-elle opposée à celle de Newton (séance 1) ?</p>
+        <textarea class="sm"></textarea>
+      </div>
+      <div>
+        <p>Homère décrit la mer comme <i>oinops pontos</i>, « couleur de vin ». En 1858, le Britannique W. E. Gladstone en tire une hypothèse surprenante.</p>
+        <div class="links">
+          <a href="https://en.wikipedia.org/wiki/Wine-dark_sea_(Homer)" target="_blank" rel="noopener">Wine-dark sea</a>
+          <a href="https://fr.wikipedia.org/w/index.php?search=Gladstone+Hom%C3%A8re+couleurs" target="_blank" rel="noopener">Gladstone &amp; Homère</a>
+        </div>
+        <p class="q">Quelle était l’hypothèse de Gladstone ? Est-elle acceptée aujourd’hui ? Proposez une autre explication.</p>
+        <textarea></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- A5 Moyen Âge -->
+  <div class="card">
+    <span class="tag">A5 · Moyen Âge</span>
+    <h3>Chromophiles contre chromophobes</h3>
+    <p>Au XII<sup>e</sup> siècle, l’Église débat : la couleur est-elle <b>lumière</b> (donc divine) ou <b>matière</b> (donc vanité) ? Classez chaque élément.</p>
+    <div class="links">
+      <a href="https://www.louvre.fr/louvreplus/initiation-a-l-histoire-des-arts/2012-les-couleurs-du-moyen-age-par-michel-pastoureau" target="_blank" rel="noopener">M. Pastoureau — Les couleurs du Moyen Âge (Louvre)</a>
+      <a href="https://fr.wikipedia.org/wiki/Suger" target="_blank" rel="noopener">Suger</a>
+      <a href="https://fr.wikipedia.org/wiki/Bernard_de_Clairvaux" target="_blank" rel="noopener">Bernard de Clairvaux</a>
+      <a href="https://fr.wikipedia.org/w/index.php?search=vitrail+grisaille+cistercien" target="_blank" rel="noopener">Vitraux en grisaille</a>
+    </div>
+    <table id="chromoTable">
+      <thead><tr><th>Élément</th><th style="width:34%">Camp</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="btnrow no-print"><button data-check="chromo">Vérifier</button><span class="fb" id="fb_chromo"></span></div>
+    <p class="q">Selon M. Pastoureau, quelle couleur connaît une véritable « révolution » aux XII<sup>e</sup>–XIII<sup>e</sup> siècles ? Pourquoi ?</p>
+    <textarea class="sm"></textarea>
+  </div>
+
+  <!-- A6 Contemporain -->
+  <div class="card">
+    <span class="tag">A6 · Aujourd’hui</span>
+    <h3>Les mots changent-ils ce que l’on voit ?</h3>
+    <p>La perception physiologique est universelle, mais la <b>catégorisation</b> (le nombre et les frontières des noms de couleur) varie selon les langues. Testez-vous : trouvez le carré différent le plus vite possible.</p>
+    <div class="cols">
+      <div class="lightsim sim no-print" style="padding:12px">
+        <div class="btnrow" style="justify-content:center"><button class="ctl" id="himbaA">Test 1</button><button class="ctl" id="himbaB">Test 2</button></div>
+        <div class="ring" id="ring"><div class="center" id="ringMsg">Lancez un test</div></div>
+        <p class="note" style="text-align:center" id="himbaRes">—</p>
+      </div>
+      <div>
+        <p class="q">Vos temps (test 1 / test 2) et votre ressenti :</p>
+        <textarea class="sm"></textarea>
+        <p>Ce test s’inspire d’études menées avec les <b>Himba</b> (Namibie), dont la langue découpe autrement verts et bleus. Une démonstration télévisée célèbre (BBC, 2011) a été très diffusée… puis critiquée.</p>
+        <div class="links">
+          <a href="https://fr.wikipedia.org/w/index.php?search=Himba+couleurs+perception" target="_blank" rel="noopener">Himba &amp; couleurs</a>
+          <a href="https://en.wikipedia.org/wiki/Basic_Color_Terms" target="_blank" rel="noopener">Berlin &amp; Kay (1969)</a>
+          <a href="https://en.wikipedia.org/wiki/Linguistic_relativity_and_the_color_naming_debate" target="_blank" rel="noopener">Le débat relativité / universalisme</a>
+        </div>
+        <p class="q">Que montrent sérieusement ces études ? Que faut-il se méfier de dire ?</p>
+        <textarea class="sm"></textarea>
+        <p class="q">En russe, il existe deux mots de base pour « bleu ». Lesquels, et quelle différence ?</p>
+        <input type="text">
+      </div>
+    </div>
+  </div>
+
+  <!-- A7 Frise -->
+  <div class="card tinted">
+    <span class="tag">A7 · Synthèse</span>
+    <h3>Frise chronologique</h3>
+    <p>Saisissez l’année (négative pour « avant J.-C. »). La frise se construit toute seule. Certaines dates (Newton, Young, Hering) ont été vues en séance 1.</p>
+    <table id="tlTable">
+      <thead><tr><th>Événement</th><th style="width:120px">Année</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="tl" id="tl"><div class="ticks" id="tlTicks"></div></div>
+    <div style="height:26px"></div>
+  </div>
+
+  <!-- DESSIN 2 -->
+  <div class="card">
+    <span class="tag">A8 · Production graphique</span>
+    <h3>Illustrer une version culturelle de la perception des couleurs</h3>
+    <p>Format <b>A6 paysage</b>. Choisissez une culture ou une époque étudiée ci-dessus et donnez-en une interprétation graphique (palette, symboles, composition, typographie…). Dessinez directement, ou réalisez votre visuel ailleurs et <b>importez-le</b>.</p>
+    <div class="a6"><div class="pad" id="pad2"></div></div>
+  </div>
+</section>
+
+<!-- ===================== BILAN ===================== -->
+<section class="part" id="E">
+  <div class="parthead"><div class="num">B</div><div><h2>Bilan</h2><p class="meta">Analyser et synthétiser.</p></div></div>
+  <div class="card">
+    <span class="tag">B1 · Synthèse</span>
+    <p class="q">En 6 à 8 lignes : pourquoi peut-on dire que la couleur est à la fois physique, physiologique et culturelle ? Appuyez-vous sur au moins trois exemples, dont un de la séance 1.</p>
+    <textarea style="min-height:150px"></textarea>
+    <p class="q">Une idée de projet graphique que cette partie vous inspire :</p>
+    <textarea class="sm"></textarea>
+  </div>
+  <div class="card">
+    <span class="tag">B2 · Auto-évaluation</span>
+    <table class="selfeval">
+      <thead><tr><th>Je sais…</th><th>Pas encore</th><th>En partie</th><th>Oui</th></tr></thead>
+      <tbody id="selfEval" data-items='["situer quelques grandes conceptions culturelles de la couleur", "replacer sur une frise les grandes étapes de l’histoire de la couleur", "distinguer ce qui est universel (perception) de ce qui est culturel (catégories, symboles)", "citer et utiliser une source de façon critique", "traduire une conception culturelle en production graphique"]'></tbody>
+    </table>
+  </div>
+
+  <div class="export no-print">
+    <h3>Rendre mon travail</h3>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="primary" id="btnPdf">⤓ Générer le PDF</button>
+      <button id="btnSave">Enregistrer un brouillon (.json)</button>
+      <label class="btn">Reprendre un brouillon<input type="file" id="btnLoad" accept=".json,application/json" style="display:none"></label>
+      <button id="btnClear">Tout effacer</button>
+    </div>
+    <ol>
+      <li>Vérifiez que <b>nom, prénom, groupe</b> sont remplis (en haut de page).</li>
+      <li>Cliquez sur <b>Générer le PDF</b>, choisissez la destination <b>« Enregistrer au format PDF »</b>.</li>
+      <li>Dans « Plus de paramètres », cochez <b>Graphiques d’arrière-plan</b> (sinon les couleurs disparaissent).</li>
+      <li>Déposez le fichier <b>NOM_Prenom_Couleurs_P2.pdf</b> dans l’espace documentaire de l’ENT.</li>
+    </ol>
+    <p class="note" style="color:#bbb;margin-top:10px">Vos réponses sont gardées dans ce navigateur, sur ce poste. Si vous changez d’ordinateur, utilisez « Enregistrer un brouillon » puis « Reprendre un brouillon ».</p>
+  </div>
+</section>
+</main>
+<footer class="wrap no-print">La vision des couleurs · DNMADE 1 Graphisme. Simulations simplifiées à but pédagogique : les couleurs affichées dépendent de votre écran.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const STORE=document.body.dataset.store||'visionCouleurs_v1';
+let store={};
+try{store=JSON.parse(localStorage.getItem(STORE)||'{}')||{}}catch(e){store={}}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(store))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ================= Data-driven tables ================= */
+const RASA=[['Śṛṅgāra','amour, désir'],['Hāsya','rire, comique'],['Karuṇa','compassion, tristesse'],['Raudra','colère, fureur'],['Vīra','héroïsme'],['Bhayānaka','peur, terreur'],['Bībhatsa','dégoût'],['Adbhuta','émerveillement'],['Śānta','paix, sérénité']];
+const RCOL=['—','blanc','noir','rouge','jaune','vert (śyāma)','bleu','gris','orangé / safran','brun','autre'];
+if($('#rasaTable'))$('#rasaTable tbody').innerHTML=RASA.map(r=>`<tr><td><i>${r[0]}</i></td><td>${r[1]}</td><td><select>${RCOL.map(c=>`<option>${c}</option>`).join('')}</select></td></tr>`).join('');
+
+const WX=[
+ {el:'Bois',  col:'bleu-vert (qing)', dir:'Est',   sai:'Printemps', hex:'#2a8c7a', x:270,y:118},
+ {el:'Feu',   col:'rouge',            dir:'Sud',   sai:'Été',       hex:'#d0302a', x:165,y:40},
+ {el:'Terre', col:'jaune',            dir:'Centre',sai:'Intersaison (fin d’été)', hex:'#e3b81f', x:60,y:118},
+ {el:'Métal', col:'blanc',            dir:'Ouest', sai:'Automne',   hex:'#f4f2ea', x:100,y:250},
+ {el:'Eau',   col:'noir',             dir:'Nord',  sai:'Hiver',     hex:'#151515', x:230,y:250}];
+// order for display positions: generation cycle Bois → Feu → Terre → Métal → Eau
+const wxCols=['—',...new Set(WX.map(w=>w.col))].concat(['violet']);
+const wxDirs=['—','Nord','Sud','Est','Ouest','Centre'];
+const wxSais=['—','Printemps','Été','Automne','Hiver','Intersaison (fin d’été)'];
+const sel=(arr,cls)=>`<select class="${cls}">${arr.map(a=>`<option>${a}</option>`).join('')}</select>`;
+if($('#wxTable'))$('#wxTable tbody').innerHTML=WX.map(w=>`<tr><td><b>${w.el}</b></td><td>${sel(wxCols,'wxc')}</td><td>${sel(wxDirs,'wxd')}</td><td>${sel(wxSais,'wxs')}</td></tr>`).join('');
+const colHex={};WX.forEach(w=>colHex[w.col]=w.hex);colHex['violet']='#7a3d9a';
+function drawWx(){if(!$('#wxSvg'))return;
+  const svg=$('#wxSvg');const rows=$$('#wxTable tbody tr');
+  let h=`<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#888"/></marker></defs>`;
+  for(let i=0;i<5;i++){const a=WX[i],b=WX[(i+1)%5];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),r=36;
+    h+=`<line x1="${a.x+dx/d*r}" y1="${a.y+dy/d*r}" x2="${b.x-dx/d*(r+4)}" y2="${b.y-dy/d*(r+4)}" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>`;}
+  WX.forEach((w,i)=>{const v=rows[i].querySelector('.wxc').value;const f=colHex[v]||'#fff';const dark=['#151515','#d0302a','#2a8c7a','#7a3d9a'].includes(f);
+    h+=`<circle cx="${w.x}" cy="${w.y}" r="34" fill="${f}" stroke="#16151a" stroke-width="1.5" ${v==='—'?'stroke-dasharray="4 3"':''}/><text x="${w.x}" y="${w.y+5}" text-anchor="middle" fill="${dark?'#fff':'#16151a'}">${w.el}</text>`;});
+  h+=`<text x="165" y="170" text-anchor="middle" fill="#888" style="font:400 11px var(--mono)">cycle d’engendrement</text>`;
+  svg.innerHTML=h;}
+if($('#wxTable'))$('#wxTable').addEventListener('change',drawWx);
+
+const CHROMO=[['Bernard de Clairvaux, abbé cistercien','Chromophobe'],['Suger, abbé de Saint-Denis','Chromophile'],['Les grands vitraux colorés de la basilique de Saint-Denis','Chromophile'],['Les vitraux en grisaille des abbayes cisterciennes','Chromophobe'],['« La couleur est lumière, donc une part du divin »','Chromophile'],['« La couleur est matière, donc artifice et vanité »','Chromophobe'],['L’abbaye de Cluny, richement ornée','Chromophile']];
+if($('#chromoTable'))$('#chromoTable tbody').innerHTML=CHROMO.map(c=>`<tr><td>${c[0]}</td><td>${sel(['—','Chromophile','Chromophobe'],'chs')}</td></tr>`).join('');
+
+const TL=[['Premier « bleu égyptien »','Bleu égyptien'],['Aristote, théorie des couleurs','Aristote'],['Bernard de Clairvaux fonde l’abbaye de Clairvaux','Bernard'],['Suger : chœur et vitraux de Saint-Denis','Suger'],['Newton : théorie de la lumière et des couleurs','Newton'],['Young : théorie trichromatique','Young'],['Goethe : Traité des couleurs','Goethe'],['Chevreul : loi du contraste simultané des couleurs','Chevreul'],['Hering : théorie des couleurs opposées','Hering'],['Berlin & Kay : Basic Color Terms','Berlin & Kay']];
+if($('#tlTable'))$('#tlTable tbody').innerHTML=TL.map((t,i)=>`<tr><td>${t[0]}</td><td><input type="number" class="tly" data-i="${i}" step="1"></td></tr>`).join('');
+function tlX(y){ // piecewise scale
+  const P=[[-3000,0],[0,22],[1000,34],[1500,46],[1700,58],[1900,86],[2030,100]];
+  if(y<=P[0][0])return 0; if(y>=P[P.length-1][0])return 100;
+  for(let i=0;i<P.length-1;i++){if(y<=P[i+1][0]){const[a,pa]=P[i],[b,pb]=P[i+1];return pa+(y-a)/(b-a)*(pb-pa)}}return 100;}
+function drawTl(){if(!$('#tl'))return;
+  const tl=$('#tl');$$('.ev',tl).forEach(e=>e.remove());
+  const evs=$$('.tly').map(inp=>({y:parseInt(inp.value,10),t:TL[inp.dataset.i][1]})).filter(e=>!isNaN(e.y)).sort((a,b)=>a.y-b.y);
+  let lastX=-99,lvl=0;
+  evs.forEach(e=>{const x=tlX(e.y);lvl=(x-lastX<11)?(lvl+1)%4:0;lastX=x;
+    const d=document.createElement('div');d.className='ev';d.style.left=x+'%';
+    d.innerHTML=`<b>${e.t} · ${e.y<0?(-e.y)+' av.':e.y}</b><i style="height:${14+lvl*28}px"></i>`;tl.appendChild(d);});
+  $('#tlTicks').innerHTML=[-3000,-2000,-1000,0,1000,1500,1700,1800,1900,2000].map(y=>`<span style="left:${tlX(y)}%">${y<0?(-y)+' av.':y}</span>`).join('');}
+if($('#tlTable'))$('#tlTable').addEventListener('input',drawTl);
+
+const SELF=JSON.parse($('#selfEval').dataset.items);
+$('#selfEval').innerHTML=SELF.map((s,i)=>`<tr><td>${s}</td>${[0,1,2].map(k=>`<td><input type="radio" name="se${i}" value="${k}"></td>`).join('')}</tr>`).join('');
+
+/* ================= Check buttons ================= */
+$$('[data-check]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.check;let ok=0,n=0;
+  if(k==='wx'){$$('#wxTable tbody tr').forEach((tr,i)=>{
+      [['.wxc','col'],['.wxd','dir'],['.wxs','sai']].forEach(([c,f])=>{const s=tr.querySelector(c);n++;s.classList.remove('good','bad');if(s.value==='—')return;if(s.value===WX[i][f]){ok++;s.classList.add('good')}else s.classList.add('bad');});});}
+  if(k==='chromo'){$$('#chromoTable select').forEach((s,i)=>{n++;s.classList.remove('good','bad');if(s.value==='—')return;if(s.value===CHROMO[i][1]){ok++;s.classList.add('good')}else s.classList.add('bad');});}
+  const fb=$('#fb_'+k);fb.textContent=`${ok} / ${n} correct${ok>1?'s':''}`;fb.className='fb '+(ok===n?'ok':'ko');
+}));
+
+/* ================= Himba-like test ================= */
+(function(){
+  const ring=$('#ring');if(!ring)return;const msg=$('#ringMsg'),res=$('#himbaRes');let t0=0,times={};
+  function run(kind){
+    $$('button',ring).forEach(b=>b.remove());
+    const N=12,odd=Math.floor(Math.random()*N);
+    const base=kind==='A'?'hsl(122,48%,42%)':'hsl(122,48%,42%)';
+    const diff=kind==='A'?'hsl(132,50%,40%)':'hsl(205,60%,45%)';
+    for(let i=0;i<N;i++){const a=i/N*2*Math.PI-Math.PI/2,b=document.createElement('button');
+      b.style.left=(125+100*Math.cos(a)-22)+'px';b.style.top=(125+100*Math.sin(a)-22)+'px';
+      b.style.background=i===odd?diff:base;b.className='ctl';b.setAttribute('aria-label','carré '+(i+1));
+      b.onclick=()=>{if(i===odd){const s=((performance.now()-t0)/1000).toFixed(2);times[kind]=s;msg.textContent='Trouvé en '+s+' s';
+          res.textContent=`Test 1 : ${times.A?times.A+' s':'—'} · Test 2 : ${times.B?times.B+' s':'—'}`;$$('button',ring).forEach(x=>x.disabled=true);}
+        else{b.style.opacity=.35;msg.textContent='Non… cherchez encore';}};
+      ring.appendChild(b);}
+    msg.textContent='Cliquez sur le carré différent';t0=performance.now();}
+  $('#himbaA').onclick=()=>run('A');$('#himbaB').onclick=()=>run('B');
+})();
+
+/* ================= Colour science helpers ================= */
+function wl2rgb(w){let r=0,g=0,b=0;
+  if(w>=380&&w<440){r=-(w-440)/60;b=1}else if(w<490){g=(w-440)/50;b=1}else if(w<510){g=1;b=-(w-510)/20}
+  else if(w<580){r=(w-510)/70;g=1}else if(w<645){r=1;g=-(w-645)/65}else if(w<=780){r=1}
+  let f=1;if(w<420)f=.3+.7*(w-380)/40;else if(w>700)f=.3+.7*(780-w)/80;
+  const c=v=>Math.round(255*Math.pow(clamp(v*f,0,1),.8));return[c(r),c(g),c(b)];}
+const ag=(x,m,sl,sr)=>{const s=x<m?sl:sr;return Math.exp(-((x-m)**2)/(2*s*s))};
+const CONES={S:w=>ag(w,420,17,30),M:w=>ag(w,535,42,38),L:w=>ag(w,565,50,46),R:w=>ag(w,500,38,42)};
+const CONECOL={S:'#7c6cff',M:'#38d26a',L:'#ff5a4e',R:'#bdbdbd'};
+const PRIM={R:610,G:540,B:450};
+
+/* ================= Newton ================= */
+(function(){
+  const svg=$('#newtonSvg');if(!svg)return;const bands=[[700,'#ff2000'],[620,'#ff8c00'],[580,'#ffe600'],[530,'#00e000'],[490,'#00c8c8'],[450,'#2d00ff'],[410,'#7a00c8']];
+  function draw(two){
+    let h=`<rect width="760" height="260" fill="#111014"/>`;
+    h+=`<rect x="20" y="112" width="18" height="36" fill="#444"/><text x="12" y="172" fill="#888" font-size="11" font-family="IBM Plex Mono">fente</text>`;
+    h+=`<line x1="38" y1="130" x2="250" y2="130" stroke="#fff" stroke-width="5" class="beam"/>`;
+    h+=`<polygon points="250,70 310,180 190,180" fill="rgba(200,220,255,.18)" stroke="#cfe0ff" stroke-width="1.5"/>`;
+    if(!two){
+      bands.forEach((b,i)=>{const y=40+i*28;h+=`<line x1="262" y1="132" x2="700" y2="${y}" stroke="${b[1]}" stroke-width="5" opacity=".9" class="ray" style="animation-delay:${i*.08}s"/>`;});
+      h+=`<rect x="700" y="30" width="16" height="200" fill="#222"/><text x="560" y="250" fill="#aaa" font-size="12" font-family="IBM Plex Mono">écran : spectre continu</text>`;
+    }else{
+      bands.forEach((b,i)=>{const y=86+i*13;h+=`<line x1="262" y1="132" x2="470" y2="${y}" stroke="${b[1]}" stroke-width="4" class="ray"/><line x1="470" y1="${y}" x2="560" y2="130" stroke="${b[1]}" stroke-width="4" class="ray"/>`;});
+      h+=`<polygon points="530,180 590,70 470,70" fill="rgba(200,220,255,.18)" stroke="#cfe0ff" stroke-width="1.5"/>`;
+      h+=`<line x1="570" y1="130" x2="740" y2="130" stroke="#fff" stroke-width="5" class="beam"/><text x="610" y="160" fill="#aaa" font-size="12" font-family="IBM Plex Mono">blanc à nouveau</text>`;
+    }
+    h+=`<style>.ray,.beam{stroke-dasharray:800;stroke-dashoffset:800;animation:dr 1.4s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}@media print{.ray,.beam{animation:none;stroke-dashoffset:0}}</style>`;
+    svg.innerHTML=h;}
+  draw(false);
+  $('#nw1').onclick=e=>{draw(false);$('#nw1').classList.add('on');$('#nw2').classList.remove('on')};
+  $('#nw2').onclick=e=>{draw(true);$('#nw2').classList.add('on');$('#nw1').classList.remove('on')};
+})();
+
+/* ================= EM spectrum ================= */
+(function(){
+  if(!$('#em'))return;const D=[['Gamma','< 0,01 nm','Noyaux atomiques, radiothérapie.','#c9c9d6'],['Rayons X','0,01 – 10 nm','Radiographie : traversent les tissus mous.','#d2d0e6'],['UV','10 – 380 nm','Bronzage, lumière noire, désinfection. Les abeilles en voient une partie !','#ddd2f0'],['Visible','380 – 780 nm','La seule partie que nos yeux détectent : à peine une « octave » du spectre.','vis'],['Infrarouge','780 nm – 1 mm','Chaleur, télécommandes, caméras thermiques.','#f2d6cf'],['Micro-ondes','1 mm – 30 cm','Four, Wi-Fi, téléphones, radars.','#efe2c8'],['Radio','> 30 cm','Radio FM, TV, communication avec les sondes spatiales.','#eae8c8']];
+  const em=$('#em');em.innerHTML=D.map((d,i)=>`<div data-i="${i}" class="${d[3]==='vis'?'vis':''}" style="${d[3]!=='vis'?'background:'+d[3]:''}">${d[0]}</div>`).join('');
+  em.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)return;const d=D[t.dataset.i];$('#eminfo').innerHTML=`<b>${d[0]}</b> · <span class="mono">${d[1]}</span><br>${d[2]}`;});
+  $('#eminfo').insertAdjacentHTML('afterend','');
+})();
+
+/* ================= Cone explorer ================= */
+(function(){
+  const cv=$('#coneCanvas');if(!cv)return;const ctx=cv.getContext('2d');const W=cv.width,H=cv.height,pl=50,pr=20,pt=20,pb=70;
+  const X=w=>pl+(w-380)/400*(W-pl-pr),Y=v=>pt+(1-v)*(H-pt-pb);
+  const barsHTML=k=>`<div><i style="background:${CONECOL[k]}"></i><span>${k}</span></div>`;
+  $('#barsA').innerHTML=['S','M','L'].map(barsHTML).join('');$('#barsB').innerHTML=['S','M','L'].map(barsHTML).join('');
+  function plot(){
+    const lam=+$('#lam').value,showRod=$('#showRod').checked;
+    ctx.fillStyle='#111014';ctx.fillRect(0,0,W,H);
+    // grid
+    ctx.strokeStyle='#2a2930';ctx.lineWidth=1;ctx.fillStyle='#888';ctx.font='20px IBM Plex Mono';ctx.textAlign='center';
+    for(let w=400;w<=750;w+=50){ctx.beginPath();ctx.moveTo(X(w),pt);ctx.lineTo(X(w),H-pb);ctx.stroke();ctx.fillText(w,X(w),H-pb+48);}
+    // spectrum strip
+    for(let w=380;w<=780;w++){const c=wl2rgb(w);ctx.fillStyle=`rgb(${c})`;ctx.fillRect(X(w),H-pb+6,Math.ceil((W-pl-pr)/400)+1,18);}
+    ctx.textAlign='left';ctx.fillStyle='#888';ctx.fillText('λ (nm)',W-110,H-pb+48);
+    ctx.save();ctx.translate(18,pt+(H-pt-pb)/2);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillText('sensibilité',0,0);ctx.restore();
+    // curves
+    const keys=showRod?['R','S','M','L']:['S','M','L'];
+    keys.forEach(k=>{ctx.beginPath();for(let w=380;w<=780;w+=2){const v=CONES[k](w);w===380?ctx.moveTo(X(w),Y(v)):ctx.lineTo(X(w),Y(v));}
+      ctx.strokeStyle=CONECOL[k];ctx.lineWidth=k==='R'?2.5:3.5;ctx.setLineDash(k==='R'?[8,6]:[]);ctx.stroke();ctx.setLineDash([]);});
+    ctx.font='22px IBM Plex Sans';
+    [['S',420],['M',535],['L',575]].forEach(([k,w])=>{ctx.fillStyle=CONECOL[k];ctx.fillText(k,X(w)-6,Y(1)-2+ (k==='L'?18:0));});
+    if(showRod){ctx.fillStyle=CONECOL.R;ctx.fillText('bâtonnets',X(470),Y(.92));}
+    // cursor
+    const c=wl2rgb(lam);ctx.strokeStyle=`rgb(${c})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(lam),pt);ctx.lineTo(X(lam),H-pb+24);ctx.stroke();
+    ['S','M','L'].forEach(k=>{const v=CONES[k](lam);ctx.beginPath();ctx.arc(X(lam),Y(v),7,0,7);ctx.fillStyle=CONECOL[k];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();});
+  }
+  function update(){
+    const lam=+$('#lam').value,I=+$('#lamI').value/100;
+    $('#lamOut').textContent=lam+' nm';$('#lamIOut').textContent=Math.round(I*100)+' %';
+    const a={S:CONES.S(lam)*I,M:CONES.M(lam)*I,L:CONES.L(lam)*I};
+    const c=wl2rgb(lam).map(v=>Math.round(v*I));$('#swA').style.background=`rgb(${c})`;
+    const r=+$('#mR').value/100,g=+$('#mG').value/100,b=+$('#mB').value/100;
+    ['R','G','B'].forEach(k=>$('#m'+k+'Out').textContent=$('#m'+k).value);
+    const bB={};['S','M','L'].forEach(k=>bB[k]=r*CONES[k](PRIM.R)+g*CONES[k](PRIM.G)+b*CONES[k](PRIM.B));
+    $('#swB').style.background=`rgb(${Math.round(255*Math.pow(r,.8))},${Math.round(255*Math.pow(g,.8))},${Math.round(255*Math.pow(b,.8))})`;
+    const sc=1.3;
+    $$('#barsA i').forEach((el,i)=>el.style.height=clamp(a['SML'[i]]/sc*100,0,100)+'%');
+    $$('#barsB i').forEach((el,i)=>el.style.height=clamp(bB['SML'[i]]/sc*100,0,100)+'%');
+    const d=Math.sqrt(['S','M','L'].reduce((s,k)=>s+(a[k]-bB[k])**2,0));const n=Math.sqrt(['S','M','L'].reduce((s,k)=>s+a[k]**2,0))||1;
+    const pct=Math.round(d/n*100);const m=$('#match');
+    if(pct<=6&&n>0.05){m.textContent=`Écart ${pct} % — MÉTAMÈRES : l’œil ne peut pas distinguer A et B !`;m.className='match yes'}
+    else{m.textContent=`Écart entre les réponses des cônes : ${pct} %`;m.className='match'}
+    plot();}
+  ['lam','lamI','mR','mG','mB','showRod'].forEach(id=>$('#'+id).addEventListener('input',update));
+  update();
+})();
+
+/* ================= Purkinje ================= */
+(function(){
+  const svg=$('#purkSvg');if(!svg)return;
+  function rodV(c){return (0.04*c[0]+0.62*c[1]+0.46*c[2])/255}
+  function col(c,L){const t=clamp((45-L)/45,0,1),br=.12+.88*L/100;
+    const v=rodV(c)*255*(0.25+0.5*(L/45));
+    const day=c.map(x=>x*br),night=[v*.85,v*.92,v*1.05];
+    return `rgb(${day.map((x,i)=>Math.round(clamp(x*(1-t)+night[i]*t,0,255)))})`;}
+  function draw(){const L=+$('#purkL').value;
+    $('#purkOut').textContent=L>70?'plein jour':L>40?'crépuscule':L>15?'tombée de la nuit':'nuit (vision scotopique)';
+    let h=`<rect width="400" height="150" fill="${col([120,175,230],L)}"/><rect y="150" width="400" height="110" fill="${col([60,135,70],L)}"/>`;
+    // leaves
+    for(let i=0;i<14;i++){const x=20+i*28,y=175+(i%3)*22;h+=`<ellipse cx="${x}" cy="${y}" rx="22" ry="9" transform="rotate(${(i%2?-25:25)} ${x} ${y})" fill="${col([40,150,95],L)}"/>`;}
+    // stems + poppies
+    [[70,120],[150,95],[230,130],[310,105],[360,140]].forEach(([x,y],i)=>{
+      h+=`<line x1="${x}" y1="${y}" x2="${x+(i%2?6:-6)}" y2="250" stroke="${col([50,120,50],L)}" stroke-width="4"/>`;
+      for(let k=0;k<5;k++){const a=k/5*Math.PI*2;h+=`<ellipse cx="${x+Math.cos(a)*14}" cy="${y+Math.sin(a)*14}" rx="17" ry="13" transform="rotate(${a*57} ${x+Math.cos(a)*14} ${y+Math.sin(a)*14})" fill="${col([220,30,25],L)}"/>`;}
+      h+=`<circle cx="${x}" cy="${y}" r="7" fill="${col([30,30,30],L)}"/>`;});
+    h+=`<rect x="300" y="18" width="80" height="34" rx="5" fill="${col([30,90,200],L)}"/><text x="340" y="40" text-anchor="middle" fill="${col([255,255,255],L)}" style="font:500 12px var(--mono)">BLEU</text>`;
+    svg.innerHTML=h;}
+  $('#purkL').addEventListener('input',draw);draw();
+})();
+
+/* ================= Daltonism ================= */
+(function(){
+  const z=$('#cvdZone');if(!z)return;
+  const bars=[['Lun',62,'#d7301f'],['Mar',48,'#2ca02c'],['Mer',80,'#d7301f'],['Jeu',35,'#2ca02c'],['Ven',70,'#ff7f0e']];
+  let chart=`<svg viewBox="0 0 320 200" style="background:#fff;border:1px solid #ddd;border-radius:8px"><text x="12" y="20" style="font:600 13px var(--sans)">Ventes : <tspan fill="#d7301f">en baisse</tspan> / <tspan fill="#2ca02c">en hausse</tspan></text>`;
+  bars.forEach((b,i)=>{const x=24+i*58,h=b[1]*1.6;chart+=`<rect x="${x}" y="${180-h}" width="40" height="${h}" fill="${b[2]}"/><text x="${x+20}" y="196" text-anchor="middle" style="font:11px var(--mono)">${b[0]}</text>`;});
+  chart+=`<circle cx="290" cy="40" r="9" fill="#2ca02c"/><circle cx="290" cy="64" r="9" fill="#d7301f"/><text x="274" y="44" text-anchor="end" style="font:11px var(--sans)">OK</text><text x="274" y="68" text-anchor="end" style="font:11px var(--sans)">Erreur</text></svg>`;
+  const pal=['#e41a1c','#ff7f00','#ffd92f','#4daf4a','#66c2a5','#377eb8','#984ea3','#f781bf','#a65628','#8c8c8c'];
+  const sw=`<div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">${pal.map(c=>`<div style="aspect-ratio:1;border-radius:6px;background:${c}"></div>`).join('')}</div>
+   <div style="margin-top:10px;display:flex;gap:6px"><span style="flex:1;padding:8px;border-radius:6px;background:#2e7d32;color:#c62828;font-weight:600;text-align:center">Texte rouge sur vert</span><span style="flex:1;padding:8px;border-radius:6px;background:#1a237e;color:#ffeb3b;font-weight:600;text-align:center">Jaune sur bleu</span></div></div>`;
+  z.innerHTML=`<div id="cvdA">${chart}</div><div id="cvdB">${sw}</div>`;
+  $('#cvdBtns').addEventListener('click',e=>{const b=e.target.closest('[data-cvd]');if(!b)return;$$('#cvdBtns button').forEach(x=>x.classList.toggle('on',x===b));
+    const f=b.dataset.cvd==='none'?'none':`url(#cvd-${b.dataset.cvd})`;$('#cvdA').style.filter=f;$('#cvdB').style.filter=f;});
+})();
+
+/* ================= Afterimage ================= */
+(function(){
+  if(!$('#flag'))return;let tm=null;const st=$('#flagStripes'),cnt=$('#flagCount');
+  function reset(){clearInterval(tm);st.style.visibility='visible';cnt.textContent='';}
+  $('#flagGo').onclick=()=>{reset();let s=25;cnt.textContent=s;tm=setInterval(()=>{s--;cnt.textContent=s>0?s:'';if(s<=0){clearInterval(tm);st.style.visibility='hidden';cnt.textContent='… que voyez-vous ?';}},1000);};
+  $('#flagReset').onclick=reset;
+})();
+
+/* ================= Additive / subtractive mixer ================= */
+(function(){
+  const cv=$('#mixCanvas');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;let mode='add';
+  const L={add:[{n:'R',c:[255,0,0],x:360,y:200,i:100},{n:'V',c:[0,255,0],x:540,y:200,i:100},{n:'B',c:[0,0,255],x:450,y:350,i:100}],
+           sub:[{n:'C',c:[0,255,255],x:360,y:200,i:100},{n:'M',c:[255,0,255],x:540,y:200,i:100},{n:'J',c:[255,255,0],x:450,y:350,i:100}]};
+  const R=150;let drag=null,off=[0,0];
+  function draw(){
+    const ls=L[mode];ctx.globalCompositeOperation='source-over';ctx.fillStyle=mode==='add'?'#000':'#fff';ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation=mode==='add'?'lighter':'multiply';
+    ls.forEach(l=>{const k=l.i/100;let col;
+      if(mode==='add')col=l.c.map(v=>Math.round(v*k));else col=l.c.map(v=>Math.round(255-(255-v)*k));
+      const g=ctx.createRadialGradient(l.x,l.y,R*.82,l.x,l.y,R);
+      const base=mode==='add'?'0,0,0':'255,255,255';
+      g.addColorStop(0,`rgb(${col})`);g.addColorStop(1,`rgb(${base})`);
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(l.x,l.y,R,0,7);ctx.fill();});
+    ctx.globalCompositeOperation='source-over';ctx.font='600 22px IBM Plex Mono';ctx.textAlign='center';
+    ls.forEach(l=>{const dx=l.x-W/2,dy=l.y-H/2,d=Math.hypot(dx,dy)||1;ctx.fillStyle=mode==='add'?'#fff':'#000';ctx.fillText(l.n,l.x+dx/d*R*.62,l.y+dy/d*R*.62+8);});
+    ctx.textAlign='left';ctx.font='18px IBM Plex Mono';ctx.fillStyle=mode==='add'?'#888':'#777';
+    ctx.fillText(mode==='add'?'Lumières colorées sur fond noir':'Filtres colorés devant une lumière blanche',18,32);}
+  function ctrls(){const ls=L[mode];$('#mixCtrls').innerHTML=ls.map((l,i)=>`<label><span class="lbl">Intensité ${l.n}</span><input type="range" min="0" max="100" value="${l.i}" data-i="${i}" class="ctl"></label>`).join('');}
+  $('#mixCtrls').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;L[mode][i].i=+e.target.value;draw();});
+  function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+  cv.addEventListener('pointerdown',e=>{const[x,y]=pos(e);const ls=L[mode];for(let i=ls.length-1;i>=0;i--){if(Math.hypot(x-ls[i].x,y-ls[i].y)<R){drag=ls[i];off=[x-drag.x,y-drag.y];cv.setPointerCapture(e.pointerId);break;}}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pos(e);drag.x=clamp(x-off[0],0,W);drag.y=clamp(y-off[1],0,H);draw();});
+  cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('mousedown',e=>e.preventDefault());cv.style.cursor='grab';
+  $('#mixAdd').onclick=()=>{mode='add';$('#mixAdd').classList.add('on');$('#mixSub').classList.remove('on');ctrls();draw();};
+  $('#mixSub').onclick=()=>{mode='sub';$('#mixSub').classList.add('on');$('#mixAdd').classList.remove('on');ctrls();draw();};
+  ctrls();draw();
+})();
+
+/* ================= Illuminant scene ================= */
+(function(){if(!$('#sceneSvg'))return;
+  function kRGB(K){const T=K/100;let r,g,b;
+    r=T<=66?255:329.698727446*Math.pow(T-60,-0.1332047592);
+    g=T<=66?99.4708025861*Math.log(T)-161.1195681661:288.1221695283*Math.pow(T-60,-0.0755148492);
+    b=T>=66?255:(T<=19?0:138.5177312231*Math.log(T-10)-305.0447927307);
+    return[r,g,b].map(v=>clamp(v,0,255)/255);}
+  const OBJ=[ // name, reflectance rgb 0..1, shape fn
+    ['feuille blanche',[.93,.93,.9]],['tomate',[.86,.12,.08]],['citron',[.96,.86,.16]],['pomme verte',[.42,.74,.2]],['tasse bleue',[.12,.32,.82]],['prune',[.45,.16,.52]],['orange',[.98,.5,.08]],['gris neutre',[.55,.55,.55]]];
+  let T=6000;
+  function illum(){if(T==='sodium')return{mono:true,f:c=>.75*c[0]+.55*c[1]+.02*c[2],tint:[1,.72,.18]};
+    if(T==='red')return{mono:true,f:c=>c[0],tint:[1,.08,.05]};
+    if(T==='green')return{mono:true,f:c=>c[1],tint:[.1,1,.25]};
+    return{mono:false,w:kRGB(T)};}
+  function lit(c,a){const I=illum();let out;
+    if(I.mono){const v=clamp(I.f(c),0,1);out=I.tint.map(t=>v*t);}
+    else{const w=I.w,ref=kRGB(6500);const adapted=w.map((x,i)=>x*(1-a)+ref[i]*a);out=c.map((x,i)=>x*adapted[i]);}
+    return`rgb(${out.map(v=>Math.round(clamp(v,0,1)*255))})`;}
+  function draw(){const a=+$('#adapt').value/100;const I=illum();
+    $('#adaptOut').textContent=a===0?'0 % — comme un appareil photo sans balance des blancs':a===1?'100 % — le cerveau compense totalement':Math.round(a*100)+' %';
+    let wall=lit([.85,.84,.8],a),table=lit([.62,.48,.33],a);
+    let h=`<rect width="800" height="330" fill="${wall}"/><rect y="230" width="800" height="100" fill="${table}"/>`;
+    // lamp + label
+    const lampCol=I.mono?`rgb(${I.tint.map(v=>Math.round(v*255))})`:`rgb(${I.w.map(v=>Math.round(v*255))})`;
+    h+=`<circle cx="60" cy="50" r="26" fill="${lampCol}" stroke="#333"/><text x="96" y="56" style="font:500 15px var(--mono)" fill="#222">${typeof T==='number'?T+' K':T==='sodium'?'Sodium ≈ 589 nm':T==='red'?'LED rouge':'LED verte'}</text>`;
+    // objects
+    h+=`<rect x="70" y="150" width="130" height="95" fill="${lit(OBJ[0][1],a)}" transform="rotate(-6 135 200)" stroke="rgba(0,0,0,.15)"/>`;
+    h+=`<circle cx="270" cy="208" r="40" fill="${lit(OBJ[1][1],a)}"/><path d="M262 170 q8 -10 16 0" stroke="${lit([.2,.5,.15],a)}" stroke-width="5" fill="none"/>`;
+    h+=`<ellipse cx="365" cy="218" rx="44" ry="30" fill="${lit(OBJ[2][1],a)}"/>`;
+    h+=`<circle cx="460" cy="205" r="38" fill="${lit(OBJ[3][1],a)}"/><line x1="460" y1="168" x2="465" y2="155" stroke="${lit([.35,.22,.1],a)}" stroke-width="4"/>`;
+    h+=`<rect x="520" y="150" width="70" height="88" rx="6" fill="${lit(OBJ[4][1],a)}"/><path d="M590 170 q28 0 28 22 q0 22 -28 22" stroke="${lit(OBJ[4][1],a)}" stroke-width="9" fill="none"/>`;
+    h+=`<ellipse cx="660" cy="220" rx="26" ry="32" fill="${lit(OBJ[5][1],a)}"/>`;
+    h+=`<circle cx="735" cy="212" r="34" fill="${lit(OBJ[6][1],a)}"/>`;
+    // swatch strip
+    OBJ.forEach((o,i)=>{h+=`<rect x="${70+i*84}" y="270" width="74" height="26" fill="${lit(o[1],a)}" stroke="rgba(0,0,0,.25)"/><text x="${107+i*84}" y="313" text-anchor="middle" style="font:11px var(--sans)" fill="#222">${o[0]}</text>`;});
+    $('#sceneSvg').innerHTML=h;}
+  $('#illumBtns').addEventListener('click',e=>{const b=e.target.closest('[data-temp]');if(!b)return;$$('#illumBtns button').forEach(x=>x.classList.toggle('on',x===b));const v=b.dataset.temp;T=isNaN(+v)?v:+v;draw();});
+  $('#adapt').addEventListener('input',draw);draw();
+})();
+
+/* ================= Lux sim ================= */
+(function(){if(!$('#luxSvg'))return;
+  function draw(){const lm=+$('#lm').value,ang=+$('#ang').value,d=+$('#dist').value;
+    const om=2*Math.PI*(1-Math.cos(ang/2*Math.PI/180));const I=lm/om;const E=I/(d*d);
+    $('#lmOut').textContent=lm+' lm';$('#angOut').textContent=ang+'°';$('#distOut').textContent=d.toFixed(1)+' m';
+    $('#luxRes').innerHTML=`Intensité ≈ <b>${Math.round(I).toLocaleString('fr-FR')} cd</b> · Éclairement au centre ≈ <b>${Math.round(E).toLocaleString('fr-FR')} lx</b>`;
+    const y0=40,y1=40+d/4*220,half=Math.min(ang,170)/2*Math.PI/180;const spread=Math.min(Math.tan(half)*(y1-y0),400);
+    const b=clamp(Math.log10(E+1)/4,0,1);
+    let h=`<rect width="420" height="300" fill="#111014"/><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,240,200,${.55*b+.1})"/><stop offset="1" stop-color="rgba(255,240,200,${.25*b})"/></linearGradient></defs>`;
+    h+=`<polygon points="210,${y0} ${210-spread},${y1} ${210+spread},${y1}" fill="url(#bm)"/>`;
+    h+=`<rect x="190" y="18" width="40" height="22" rx="4" fill="#ddd"/><circle cx="210" cy="${y0}" r="6" fill="#fff6d0"/>`;
+    h+=`<line x1="40" y1="${y1}" x2="380" y2="${y1}" stroke="rgba(255,255,255,${.2+.8*b})" stroke-width="6"/>`;
+    h+=`<text x="390" y="${y1+5}" text-anchor="end" fill="#aaa" style="font:11px var(--mono)" dy="18">feuille</text>`;
+    h+=`<line x1="30" y1="${y0}" x2="30" y2="${y1}" stroke="#666" stroke-dasharray="3 3"/><text x="36" y="${(y0+y1)/2}" fill="#aaa" style="font:11px var(--mono)">${d.toFixed(1)} m</text>`;
+    $('#luxSvg').innerHTML=h;}
+  ['lm','ang','dist'].forEach(id=>$('#'+id).addEventListener('input',draw));draw();
+})();
+
+/* ================= Drawing pads ================= */
+class Pad{
+  constructor(root,o){this.root=root;this.key=o.key;this.W=o.w;this.H=o.h;this.color='#16151a';this.size=6;this.tool='pen';this.fill=false;this.undo=[];
+    const pal=['#16151a','#ffffff','#8c8c8c','#e3262b','#18a843','#2547d6','#00b5d8','#d6268f','#f5d000','#ff8a00','#7a3d9a','#7a4a26'];
+    const tpl=o.templates?`<span class="sep"></span><select class="tplsel" style="width:auto;padding:4px 6px;font-size:12px"><option value="">Gabarit…</option><option value="axes">Axes λ (380–780 nm)</option><option value="tri">Triangle S-M-L</option><option value="wheel">Cercle chromatique vide</option><option value="bars">Grille de barres S/M/L</option></select>`:'';
+    root.innerHTML=`<div class="tb">
+      <button data-t="pen" class="on">✎ Crayon</button><button data-t="line">╱ Trait</button><button data-t="rect">▭ Rect.</button><button data-t="ell">◯ Ellipse</button><button data-t="text">T Texte</button><button data-t="eraser">⌫ Gomme</button>
+      <label style="display:flex;gap:4px;align-items:center;font-size:12px"><input type="checkbox" class="fillcb"> plein</label>
+      <span class="sep"></span>${pal.map(c=>`<button class="sw" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" class="cpick" value="#16151a" title="autre couleur" style="width:32px;height:26px">
+      <span class="sep"></span><span style="font-size:12px">Taille</span><input type="range" class="szr" min="1" max="40" value="6">
+      <input type="text" class="txt" placeholder="texte à placer…" style="display:none">
+      ${tpl}<span class="sep"></span><button class="undo">↶ Annuler</button><label class="btn" style="padding:5px 10px;font-size:12px">Importer une image<input type="file" accept="image/*" class="imp" style="display:none"></label><button class="clr">Effacer</button></div>
+      <canvas width="${this.W}" height="${this.H}"></canvas><img class="printimg print-only" alt="">
+      <div class="cap"><input type="text" placeholder="Titre de votre production" data-k="${this.key}_titre"><input type="text" placeholder="Légende / intention en une phrase" data-k="${this.key}_leg"></div>`;
+    this.cv=root.querySelector('canvas');this.ctx=this.cv.getContext('2d');this.ctx.lineCap='round';this.ctx.lineJoin='round';
+    this.blank();
+    const saved=store['pad_'+this.key];if(saved){const im=new Image();im.onload=()=>{this.ctx.drawImage(im,0,0,this.W,this.H);this.snapPrint();};im.src=saved;}
+    this.bind();}
+  blank(){this.ctx.save();this.ctx.globalCompositeOperation='source-over';this.ctx.fillStyle='#fff';this.ctx.fillRect(0,0,this.W,this.H);this.ctx.restore();}
+  push(){this.undo.push(this.ctx.getImageData(0,0,this.W,this.H));if(this.undo.length>25)this.undo.shift();}
+  save(){clearTimeout(this._s);this._s=setTimeout(()=>{try{store['pad_'+this.key]=this.cv.toDataURL('image/jpeg',.85);persist();}catch(e){}this.snapPrint();updProg();},300);}
+  snapPrint(){const im=this.root.querySelector('.printimg');try{im.src=this.cv.toDataURL('image/jpeg',.9)}catch(e){}}
+  pos(e){const r=this.cv.getBoundingClientRect();return[(e.clientX-r.left)*this.W/r.width,(e.clientY-r.top)*this.H/r.height]}
+  style(){const c=this.ctx;c.strokeStyle=this.tool==='eraser'?'#fff':this.color;c.fillStyle=this.color;c.lineWidth=this.tool==='eraser'?this.size*3:this.size;}
+  bind(){const R=this.root,c=this.ctx;
+    R.querySelector('.tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.t){this.tool=b.dataset.t;R.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));R.querySelector('.txt').style.display=this.tool==='text'?'':'none';if(this.tool==='text')R.querySelector('.txt').focus();}
+      if(b.dataset.c){this.color=b.dataset.c;R.querySelectorAll('.sw').forEach(x=>x.classList.toggle('sel',x===b));R.querySelector('.cpick').value=b.dataset.c;}
+      if(b.classList.contains('undo')&&this.undo.length){c.putImageData(this.undo.pop(),0,0);this.save();}
+      if(b.classList.contains('clr')){if(b.dataset.arm){this.push();this.blank();this.save();b.textContent='Effacer';delete b.dataset.arm;}else{b.dataset.arm=1;b.textContent='Confirmer ?';setTimeout(()=>{b.textContent='Effacer';delete b.dataset.arm},2500);}}});
+    R.querySelector('.cpick').addEventListener('input',e=>{this.color=e.target.value;R.querySelectorAll('.sw').forEach(x=>x.classList.remove('sel'));});
+    R.querySelector('.szr').addEventListener('input',e=>this.size=+e.target.value);
+    R.querySelector('.fillcb').addEventListener('change',e=>this.fill=e.target.checked);
+    const tp=R.querySelector('.tplsel');if(tp)tp.addEventListener('change',()=>{if(tp.value){this.push();this.template(tp.value);this.save();}tp.value='';});
+    R.querySelector('.imp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{this.push();const s=Math.min(this.W/im.width,this.H/im.height);const w=im.width*s,h=im.height*s;c.drawImage(im,(this.W-w)/2,(this.H-h)/2,w,h);this.save();};im.src=rd.result;};rd.readAsDataURL(f);e.target.value='';});
+    let down=false,start=null,snap=null;this.cv.addEventListener('mousedown',e=>e.preventDefault());
+    this.cv.addEventListener('pointerdown',e=>{e.preventDefault();this.cv.setPointerCapture(e.pointerId);const p=this.pos(e);this.push();this.style();
+      if(this.tool==='text'){const t=R.querySelector('.txt').value.trim();if(!t){toast('Tapez d’abord le texte dans la barre d’outils');this.undo.pop();return;}c.font=`600 ${this.size*4+10}px IBM Plex Sans, sans-serif`;c.fillStyle=this.color;c.fillText(t,p[0],p[1]);this.save();return;}
+      down=true;start=p;snap=c.getImageData(0,0,this.W,this.H);if(this.tool==='pen'||this.tool==='eraser'){c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[0]+.01,p[1]);c.stroke();}});
+    this.cv.addEventListener('pointermove',e=>{if(!down)return;const p=this.pos(e);
+      if(this.tool==='pen'||this.tool==='eraser'){c.lineTo(p[0],p[1]);c.stroke();return;}
+      c.putImageData(snap,0,0);this.style();c.beginPath();
+      if(this.tool==='line'){c.moveTo(start[0],start[1]);c.lineTo(p[0],p[1]);c.stroke();}
+      if(this.tool==='rect'){const r=[start[0],start[1],p[0]-start[0],p[1]-start[1]];this.fill?c.fillRect(...r):c.strokeRect(...r);}
+      if(this.tool==='ell'){c.ellipse((start[0]+p[0])/2,(start[1]+p[1])/2,Math.abs(p[0]-start[0])/2,Math.abs(p[1]-start[1])/2,0,0,7);this.fill?c.fill():c.stroke();}});
+    const end=()=>{if(down){down=false;this.save();}};this.cv.addEventListener('pointerup',end);this.cv.addEventListener('pointercancel',end);}
+  template(k){const c=this.ctx,W=this.W,H=this.H;c.save();c.strokeStyle='#9a958a';c.fillStyle='#6b675e';c.lineWidth=2;c.font='22px IBM Plex Mono, monospace';
+    if(k==='axes'){const x0=90,x1=W-40,y0=H-90,y1=50;c.beginPath();c.moveTo(x0,y1);c.lineTo(x0,y0);c.lineTo(x1,y0);c.stroke();
+      for(let w=400;w<=750;w+=50){const x=x0+(w-380)/400*(x1-x0);c.beginPath();c.moveTo(x,y0);c.lineTo(x,y0+10);c.stroke();c.textAlign='center';c.fillText(w,x,y0+36);}
+      for(let w=380;w<=780;w++){const col=wl2rgb(w);c.fillStyle=`rgb(${col})`;c.fillRect(x0+(w-380)/400*(x1-x0),y0+46,(x1-x0)/400+1,14);}
+      c.fillStyle='#6b675e';c.textAlign='left';c.fillText('λ (nm)',x1-80,y0+84);c.save();c.translate(40,(y0+y1)/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillText('excitation des cônes',0,0);c.restore();}
+    if(k==='tri'){const cx=W/2,cy=H/2+30,r=Math.min(W,H)*.4;const P=[[cx,cy-r],[cx-r*.866,cy+r*.5],[cx+r*.866,cy+r*.5]];c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.stroke();
+      c.font='600 28px IBM Plex Sans, sans-serif';c.textAlign='center';c.fillText('M',P[0][0],P[0][1]-16);c.fillText('S',P[1][0]-24,P[1][1]+10);c.fillText('L',P[2][0]+24,P[2][1]+10);}
+    if(k==='wheel'){const cx=W/2,cy=H/2,r=Math.min(W,H)*.42;for(let i=0;i<12;i++){const a=i/12*Math.PI*2;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));c.stroke();}c.beginPath();c.arc(cx,cy,r,0,7);c.stroke();c.beginPath();c.arc(cx,cy,r*.45,0,7);c.stroke();}
+    if(k==='bars'){const cols=5,x0=60,y0=H-60,cw=(W-120)/cols;c.beginPath();c.moveTo(x0,40);c.lineTo(x0,y0);c.lineTo(W-60,y0);c.stroke();
+      for(let i=0;i<cols;i++){c.textAlign='center';c.fillText('couleur '+(i+1),x0+cw*i+cw/2,y0+34);['S','M','L'].forEach((s,j)=>{c.strokeRect(x0+cw*i+18+j*(cw-36)/3,y0-4,(cw-36)/3-6,4);c.fillText(s,x0+cw*i+18+j*(cw-36)/3+((cw-36)/3-6)/2,y0-12);});}}
+    c.restore();}
+}
+const pads=[];if($('#pad1'))pads.push(new Pad($('#pad1'),{key:'p1',w:1600,h:900,templates:true}));if($('#pad2'))pads.push(new Pad($('#pad2'),{key:'p2',w:1480,h:1050}));
+
+/* ================= Photos ================= */
+$$('.photo').forEach(ph=>{const k='photo_'+ph.dataset.photo,pv=ph.querySelector('.pv');
+  const show=src=>{pv.innerHTML=src?`<img src="${src}" alt="photo de la manipulation">`:'';ph.classList.toggle('has',!!src);};
+  if(store[k])show(store[k]);
+  ph.querySelector('input').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1200/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.75);store[k]=d;persist();show(d);updProg();};im.src=rd.result;};rd.readAsDataURL(f);});});
+
+/* ================= Autosave of fields ================= */
+const fields=$$('main input:not(.ctl):not([type=file]):not([type=range]):not([type=checkbox]), main textarea, main select:not(.tplsel)').filter(f=>!f.closest('.pad .tb'));
+fields.forEach((f,i)=>{const k=f.dataset.k||f.id||('f'+i);f.dataset.sk=k;
+  if(f.type==='radio'){const kk='r_'+f.name;if(store[kk]===f.value)f.checked=true;f.addEventListener('change',()=>{store[kk]=f.value;persist();updProg();});return;}
+  if(store[k]!=null)f.value=store[k];
+  const ev=f.tagName==='SELECT'||f.type==='color'?'change':'input';
+  f.addEventListener(ev,()=>{store[k]=f.value;persist();updProg();});});
+if(!store.id_date){const d=new Date();$('#id_date').value=d.toLocaleDateString('fr-FR');store.id_date=$('#id_date').value;persist();}
+
+function filled(f){if(f.type==='radio')return null;if(f.type==='color')return f.value.toLowerCase()!=='#ffffff';if(f.tagName==='SELECT')return f.value!=='—';return f.value.trim()!=='';}
+function updProg(){const list=fields.filter(f=>f.type!=='radio');const n=list.length+pads.length;let ok=list.filter(filled).length;
+  pads.forEach(p=>{if(store['pad_'+p.key])ok++;});const p=Math.round(ok/n*100);$('#progbar').style.width=p+'%';$('#progtxt').textContent=p+' %';}
+drawWx();drawTl();updProg();
+
+/* ================= Print / export ================= */
+function prepPrint(){
+  $$('main textarea').forEach(t=>{let d=t.nextElementSibling;if(!d||!d.classList.contains('print-only')||d.tagName!=='DIV'){d=document.createElement('div');d.className='print-only';t.after(d);}
+    d.textContent=t.value.trim()||'(non complété)';d.classList.toggle('empty',!t.value.trim());});
+  pads.forEach(p=>p.snapPrint());
+  const nom=($('#id_nom').value||'NOM').trim().toUpperCase().replace(/\s+/g,'-'),pre=($('#id_prenom').value||'Prenom').trim().replace(/\s+/g,'-');
+  document._t=document.title;document.title=`${nom}_${pre}_${document.body.dataset.suffix||'VisionCouleurs'}`;}
+window.addEventListener('beforeprint',prepPrint);
+window.addEventListener('afterprint',()=>{if(document._t)document.title=document._t;});
+$('#btnPdf').onclick=()=>{if(!$('#id_nom').value.trim()||!$('#id_prenom').value.trim()){toast('Complétez d’abord votre nom et prénom en haut de page');$('#id_nom').scrollIntoView({block:'center'});$('#id_nom').focus();return;}
+  prepPrint();try{window.print();}catch(e){toast('Impression bloquée ici : ouvrez le fichier HTML dans Chrome/Firefox puis Ctrl+P');}};
+$('#btnSave').onclick=()=>{try{const b=new Blob([JSON.stringify(store)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download=`brouillon_${($('#id_nom').value||'eleve').trim()}_${document.body.dataset.suffix||'VisionCouleurs'}.json`;document.body.appendChild(a);a.click();a.remove();toast('Brouillon téléchargé');}catch(e){toast('Téléchargement impossible ici');}};
+$('#btnLoad').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{store=JSON.parse(rd.result);persist();location.reload();}catch(err){toast('Fichier illisible');}};rd.readAsText(f);});
+$('#btnClear').onclick=function(){if(this.dataset.arm){store={};persist();location.reload();}else{this.dataset.arm=1;this.textContent='Cliquez encore pour TOUT effacer';setTimeout(()=>{this.textContent='Tout effacer';delete this.dataset.arm},3000);}};
+})();
+</script>
+</body>
+</html>
